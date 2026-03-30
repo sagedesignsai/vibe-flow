@@ -1,0 +1,6 @@
+export { DesignCanvas } from './design-canvas'
+export { DesignToolbar } from './toolbar'
+export { LayersPanel } from './layers-panel'
+export { PropertiesPanel } from './properties-panel'
+export { SVGElement, SelectionHandles } from './svg-renderer'
+export { CanvasGrid, CanvasRuler, CanvasGuide } from './canvas-grid'
