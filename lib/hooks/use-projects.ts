@@ -8,13 +8,17 @@ export function useProjects() {
   const { data, error, isLoading, mutate } = useSWR('/api/projects', fetcher)
 
   const createProject = useCallback(
-    async (project: Omit<Project, 'id' | 'createdAt' | 'updatedAt'>) => {
+    async (project: Omit<Project, 'id'>) => {
       const id = `project-${Date.now()}`
       const newProject: Project = {
         ...project,
         id,
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
+        metadata: {
+          ...project.metadata,
+          createdAt: new Date().toISOString(),
+          updatedAt: new Date().toISOString(),
+          version: '1.0.0'
+        },
       }
 
       try {
@@ -90,11 +94,13 @@ export function useProject(projectId: string | null) {
     projectId ? `/api/projects?id=${projectId}` : null,
     fetcher
   )
+  const { updateProject } = useProjects()
 
   return {
     project: data as Project | undefined,
     isLoading,
     error,
+    updateProject,
     refetch: mutate,
   }
 }

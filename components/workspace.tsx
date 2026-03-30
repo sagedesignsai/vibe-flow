@@ -60,9 +60,8 @@ interface WorkspaceProps {
 export function Workspace({ projectId }: WorkspaceProps) {
   const [activeTab, setActiveTab] = useState<'design' | 'logic' | 'code'>('design')
   const [isAIPanelOpen, setIsAIPanelOpen] = useState(false)
-  const { project, isLoading } = useProject(projectId)
+  const { project, isLoading, updateProject } = useProject(projectId)
   const { 
-    saveProject, 
     activeScreenId, 
     setActiveScreen,
     activeFlowId,
@@ -87,7 +86,7 @@ export function Workspace({ projectId }: WorkspaceProps) {
     try {
       setIsSaving(true)
       if (project) {
-        await saveProject(project)
+        await updateProject(project)
         toast.success('Project saved successfully')
       }
     } catch (error) {
@@ -131,11 +130,11 @@ export function Workspace({ projectId }: WorkspaceProps) {
               </div>
               <div className="flex flex-col">
                 <h1 className="text-sm font-bold truncate max-w-[180px] leading-none mb-1">
-                  {project?.name || 'Untitled Project'}
+                  {project?.config?.name || 'Untitled Project'}
                 </h1>
                 <div className="flex items-center gap-2">
                    <Badge variant="outline" className="h-4 px-1.5 text-[8px] font-black uppercase tracking-widest bg-primary/5 text-primary border-primary/10">
-                      {project?.status || 'Draft'}
+                      Draft
                    </Badge>
                    <span className="text-[10px] text-muted-foreground font-semibold flex items-center gap-1">
                       <div className="size-1 rounded-full bg-green-500 animate-pulse" />
@@ -378,6 +377,4 @@ export function Workspace({ projectId }: WorkspaceProps) {
       </div>
     </TooltipProvider>
   )
-}
-
 }
